@@ -1,0 +1,40 @@
+sudo apt install -y \
+python3 python3-pip python3-tk \
+smartmontools lm-sensors stress-ng \
+nvme-cli mesa-utils \
+speedtest-cli \
+upower hwinfo \
+sqlite3 \
+wkhtmltopdf
+
+pip3 install psutil matplotlib fpdf2 jinja2
+
+
+CREATE TABLE service_history (
+    id INTEGER PRIMARY KEY,
+    serial TEXT,
+    customer TEXT,
+    issue TEXT,
+    date TEXT,
+    warranty_expiry TEXT,
+    amc_expiry TEXT
+);
+
+sudo apt install plymouth-theme
+plymouth-theme
+
+mkdir -p ~/.config/autostart
+nano ~/.config/autostart/pc-diagnostic.desktop
+
+[Desktop Entry]
+Type=Application
+Name=PC Diagnostic Toolkit
+Exec=/opt/pc-diagnostic/run.sh
+X-GNOME-Autostart-enabled=true
+
+
+Add:
+logo.png
+one-touch.plymouth
+
+
